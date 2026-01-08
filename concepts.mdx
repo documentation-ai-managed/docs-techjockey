@@ -1,0 +1,147 @@
+---
+title: Key Concepts in Techjockey
+description: Understand the foundational architecture and principles behind Techjockey's documentation management.
+---
+
+## Overview
+
+Techjockey provides a robust platform for managing project documentation. You organize content into spaces and projects, control access with roles, follow structured workflows, track changes via version history, and scale for teams of any size. These concepts form the backbone of effective documentation practices.
+
+<Columns cols={3}>
+  <Card title="Spaces vs Projects" icon="layers" href="#spaces-vs-projects">
+    Learn how to structure your documentation hierarchy.
+  </Card>
+  <Card title="Role-Based Access" icon="shield" href="#rbac">
+    Secure your content with granular permissions.
+  </Card>
+  <Card title="Document Workflow" icon="git-branch" href="#workflow">
+    Manage the full lifecycle from draft to publish.
+  </Card>
+</Columns>
+
+## Documentation Spaces vs Projects
+
+Techjockey distinguishes between `spaces` and `projects` to help you organize documentation logically. A space acts as a top-level container for multiple related projects, ideal for company-wide docs. Projects reside within spaces and focus on specific initiatives, like product releases or team guides.
+
+<Tabs>
+  <Tab title="Spaces" icon="folder">
+    Use spaces for broad categorization.
+
+    - Company-wide knowledge base
+    - Cross-team resources
+    - Global templates
+
+    Example: Create a `Engineering` space containing API, frontend, and backend projects.
+  </Tab>
+  <Tab title="Projects" icon="package">
+    Projects handle targeted documentation.
+
+    - Scoped to one initiative
+    - Independent versioning
+    - Team-specific access
+
+    Example: Within `Engineering` space, add `v2.0 Release` project.
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Start with one space per department, then add projects as needs evolve.
+</Callout>
+
+## Role-Based Access Control (RBAC)
+
+You assign roles to control who views, edits, or administers documentation. RBAC ensures security without complexity.
+
+| Role       | View | Edit | Admin | Description                          |
+|------------|------|------|-------|--------------------------------------|
+| Viewer     | ✅   | ❌   | ❌    | Read-only access                     |
+| Editor     | ✅   | ✅   | ❌    | Modify content, no settings changes  |
+| Admin      | ✅   | ✅   | ✅    | Full control including permissions   |
+
+Set roles via the dashboard at `https://dashboard.example.com/spaces/{spaceId}/members`.
+
+## Document Lifecycle Workflow
+
+Follow this structured process to create, review, and publish documents.
+
+<Steps>
+  <Step title="Draft" icon="edit-3">
+    Create new documents in your project.
+  </Step>
+  <Step title="Review" icon="eye">
+    Assign reviewers and collect feedback.
+  </Step>
+  <Step title="Publish" icon="upload-cloud">
+    Promote to live after approval.
+  </Step>
+  <Step title="Archive" icon="archive">
+    Retire outdated versions.
+  </Step>
+</Steps>
+
+```mermaid
+graph TD
+    A[Draft] --> B[Review]
+    B --> C[Publish]
+    C --> D[Archive]
+    B -->|Revisions| A
+```
+
+## Version History Integration
+
+Techjockey integrates seamless version control. Query history via API to restore or compare changes.
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  const response = await fetch('https://api.example.com/docs/{docId}/versions', {
+    headers: { Authorization: `Bearer ${YOUR_API_KEY}` }
+  });
+  const versions = await response.json();
+  console.log(versions);
+  ```
+  ```python
+  import requests
+  response = requests.get(
+      'https://api.example.com/docs/{docId}/versions',
+      headers={'Authorization': f'Bearer {YOUR_API_KEY}'}
+  )
+  versions = response.json()
+  print(versions)
+  ```
+</CodeGroup>
+
+<ParamField path="docId" param-type="string" required="true">
+  Unique document identifier.
+</ParamField>
+
+## Scalability for Large Teams
+
+Techjockey handles thousands of documents and users. Use these strategies:
+
+<ExpandableGroup>
+  <Expandable title="Performance Tips" default-open="true">
+    - Limit space membership to active users
+    - Enable caching for public docs
+    - Use webhooks for real-time sync: `https://your-webhook-url.com/techjockey`
+  </Expandable>
+  <Expandable title="Enterprise Features">
+    - SSO integration
+    - Audit logs
+    - Custom RBAC roles
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="success">
+  Teams of `>50` users report `<100ms` load times with proper setup.
+</Callout>
+
+Navigate deeper with these resources.
+
+<Columns cols={2}>
+  <Card title="Quickstart" icon="zap" href="/quickstart">
+    Get started in minutes.
+  </Card>
+  <Card title="Authentication" icon="lock" href="/authentication">
+    Secure your setup.
+  </Card>
+</Columns>

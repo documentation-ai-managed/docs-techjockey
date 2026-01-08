@@ -1,0 +1,141 @@
+---
+title: Changelog
+description: Track the latest updates, improvements, and bug fixes in Techjockey.
+---
+
+## Recent Updates
+
+Stay informed about all changes to Techjockey. You receive notifications for breaking changes and major releases via the dashboard at `https://dashboard.techjockey.com/notifications`.
+
+<Update label="2024-10-15" description="v2.1.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time collaboration for shared documentation spaces, allowing multiple users to edit simultaneously.
+- Introduced version history with diff views, so you can compare changes across document revisions.
+
+## Improvements
+
+- Enhanced search performance by `>40%` with new indexing algorithms.
+- Updated UI components to support dark mode toggle per user preference.
+
+## Bug Fixes
+
+- Fixed intermittent sync issues when editing large documents (`>50KB`).
+- Resolved authentication errors during webhook deliveries.
+
+</Update>
+
+<Update label="2024-09-20" description="v2.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Launched public API endpoints at `https://api.techjockey.com/v2/docs` for programmatic document management.
+- Added webhook support for events like `document.updated` and `space.member_added`.
+
+## Breaking Changes
+
+- Migrated from v1 API paths to `/v2/` prefix. Update your integrations:
+
+````javascript
+// Old (v1)
+fetch('https://api.techjockey.com/docs/{spaceId}');
+
+// New (v2)
+fetch('https://api.techjockey.com/v2/docs/{spaceId}', {
+  headers: { 'Authorization': `Bearer ${YOUR_API_KEY}` }
+});
+````
+
+## Bug Fixes
+
+- Patched security vulnerability in shared link generation (CVE-2024-XXXX).
+
+<Callout kind="danger">
+  Review your API clients immediately if using v1 endpoints.
+</Callout>
+
+</Update>
+
+<Update label="2024-08-05" description="v1.5.0" tags={["bugfix", "improvement"]}>
+
+## Improvements
+
+- Optimized document rendering for mobile devices, reducing load times by `30%`.
+- Added export options for PDF and Markdown formats.
+
+## Bug Fixes
+
+- Corrected table editing glitches where columns would shift unexpectedly.
+- Fixed import failures for ZIP archives containing `>100` files.
+
+</Update>
+
+## Upgrade Instructions
+
+Follow these steps to upgrade Techjockey to the latest version.
+
+<Steps>
+  <Step title="Backup Your Data" icon="database">
+
+  Export all spaces from the dashboard:
+
+  ```
+  curl -H "Authorization: Bearer YOUR_API_KEY" \
+       https://api.techjockey.com/v2/spaces/export
+  ```
+
+  </Step>
+  <Step title="Run Update" icon="download">
+
+  <Tabs>
+    <Tab title="npm" icon="package">
+    ```
+    npm update techjockey-cli@latest
+    ```
+    </Tab>
+    <Tab title="Docker" icon="docker">
+    ```
+    docker pull techjockey/docs:latest
+    docker run -p 3000:3000 techjockey/docs:latest
+    ```
+    </Tab>
+  </Tabs>
+
+  </Step>
+  <Step title="Verify" icon="check-circle">
+
+  Check the status endpoint:
+
+  ```bash
+  curl https://api.techjockey.com/v2/status
+  ```
+
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Test in a staging environment first. Refer to the [migration guide](/changelog#breaking-changes) for v2 specifics.
+</Callout>
+
+## Upcoming Roadmap
+
+Explore what's next for Techjockey.
+
+<Columns cols={3}>
+  <Card title="AI Assistance" icon="bot" href="#">
+    Automated summaries and content suggestions coming Q4 2024.
+  </Card>
+  <Card title="Advanced Analytics" icon="bar-chart-3" href="#">
+    Usage insights and collaboration metrics in Q1 2025.
+  </Card>
+  <Card title="Enterprise Features" icon="shield" href="#">
+    SSO, audit logs, and compliance tools planned for Q2 2025.
+  </Card>
+</Columns>
+
+<ExpandableGroup>
+  <Expandable title="Detailed Roadmap" default-open="true">
+    Prioritize features by voting on our GitHub discussions at `https://github.com/techjockey/docs/discussions`.
+  </Expandable>
+</ExpandableGroup>

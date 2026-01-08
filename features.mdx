@@ -1,0 +1,131 @@
+---
+title: Core Features of Techjockey
+description: Explore the essential tools and capabilities that make Techjockey ideal for documentation workflows.
+---
+
+## Overview
+
+Techjockey empowers you to manage documentation efficiently with intuitive tools for organization, version control, collaboration, search, and exports. You create structured spaces for projects, track changes seamlessly, invite teams to edit together, find content quickly via tags, and share docs in multiple formats.
+
+<Columns cols={3}>
+  <Card title="Organization" icon="folder" href="#organizing">
+    Structure docs into spaces and folders for easy navigation.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#version-control">
+    Track updates with built-in history and rollback options.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#collaboration">
+    Enable real-time editing and comments for teams.
+  </Card>
+  <Card title="Search & Tags" icon="search" href="#search-tagging">
+    Quickly locate docs using powerful search and tags.
+  </Card>
+  <Card title="Exports" icon="download" href="#exports">
+    Share your docs as PDF, Markdown, or HTML.
+  </Card>
+</Columns>
+
+## Organizing Documents into Spaces and Folders
+
+You organize documentation by creating spaces for projects and folders within them. This keeps related docs grouped logically.
+
+<Steps>
+  <Step title="Create a Space" icon="plus">
+    Navigate to the dashboard and click `New Space`. Enter a name like `Project Alpha Docs` and select a description.
+  </Step>
+  <Step title="Add Folders">
+    Inside the space, create folders such as `API Reference` and `User Guides`.
+  </Step>
+  <Step title="Upload or Create Docs">
+    Drag files into folders or use the `New Document` button to start MDX pages.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use nested folders up to three levels deep for complex projects without overwhelming navigation.
+</Callout>
+
+## Version Control for Document Updates
+
+Techjockey tracks every change automatically, allowing you to view history, compare versions, and restore previous states.
+
+<Tabs>
+  <Tab title="Web Editor" icon="edit">
+    Edit directly in the browser. Changes save as drafts until you click `Publish` to create a new version.
+  </Tab>
+  <Tab title="CLI Integration" icon="terminal">
+    Sync with Git repositories for advanced control.
+
+````bash
+tjockey pull /path/to/docs
+tjockey commit -m "Update API endpoints"
+tjockey push origin main
+````
+  </Tab>
+</Tabs>
+
+## Collaboration Tools for Team Editing
+
+Invite team members to collaborate in real-time. You assign roles like Editor or Viewer and use comments for feedback.
+
+<ExpandableGroup>
+  <Expandable title="Real-Time Editing" default-open="true">
+    Multiple users edit simultaneously with live cursors and conflict resolution.
+  </Expandable>
+  <Expandable title="Comments & Mentions">
+    Add inline comments with `@username` to notify collaborators.
+  </Expandable>
+</ExpandableGroup>
+
+## Search and Tagging Functionalities
+
+You search across all spaces using full-text queries and apply tags for categorization.
+
+| Feature     | Description                          | Example Usage                  |
+|-------------|--------------------------------------|--------------------------------|
+| Global Search | Finds text in titles and content    | `api endpoint` returns matches |
+| Tags        | Custom labels for filtering         | `#api`, `#internal`            |
+| Advanced Filters | Combine search with spaces/folders  | `auth #deprecated`             |
+
+Add tags via the editor sidebar or API:
+
+<CodeGroup tabs="JavaScript,cURL">
+  ```javascript
+  await fetch(`https://api.example.com/docs/{docId}/tags`, {
+    method: 'POST',
+    headers: { 'Authorization': 'Bearer YOUR_TOKEN' },
+    body: JSON.stringify({ tags: ['api', 'v2'] })
+  });
+  ```
+  ```bash
+  curl -X POST https://api.example.com/docs/{docId}/tags \
+    -H "Authorization: Bearer YOUR_TOKEN" \
+    -d '{"tags": ["api", "v2"]}'
+  ```
+</CodeGroup>
+
+## Export Options for Sharing Docs
+
+Export spaces or individual docs for offline use or external sharing.
+
+<Tabs>
+  <Tab title="PDF Export" icon="file-text">
+    Generates printable PDFs with table of contents.
+
+````bash
+tjockey export /space/project-alpha --format=pdf --output=docs.pdf
+````
+  </Tab>
+  <Tab title="Markdown Bundle" icon="markdown">
+    Downloads all docs as a zipped Markdown archive.
+  </Tab>
+  <Tab title="HTML Site" icon="globe">
+    Creates a static site for hosting anywhere.
+  </Tab>
+</Tabs>
+
+<Callout kind="info">
+  Exports preserve images, links, and formatting. For large spaces, use the CLI to avoid timeouts.
+</Callout>
+
+These features make Techjockey your go-to platform for scalable documentation. Start by creating your first space today.

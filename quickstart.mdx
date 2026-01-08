@@ -1,0 +1,149 @@
+---
+title: Getting Started with Techjockey
+description: Set up your Techjockey account and create your first documentation space in just a few minutes.
+---
+
+## Prerequisites
+
+<Callout kind="info">
+
+Before you begin, ensure you have:
+
+- A modern web browser (Chrome, Firefox, or Safari)
+- An email address for account verification
+- Optional: GitHub or GitLab account for repository integration
+
+</Callout>
+
+## Sign Up for a Techjockey Account
+
+Follow these steps to create your account quickly.
+
+<Steps>
+  <Step title="Visit the Dashboard" icon="monitor">
+    Navigate to `https://dashboard.techjockey.com` and click **Sign Up**.
+  </Step>
+  <Step title="Enter Your Details" icon="user">
+    Provide your email, full name, and a strong password. Accept the terms of service.
+  </Step>
+  <Step title="Verify Email" icon="mail">
+    Check your inbox for a verification email from Techjockey and click the link to activate your account.
+  </Step>
+</Steps>
+
+## Create Your First Documentation Space
+
+Once logged in, set up your project documentation.
+
+<Steps>
+  <Step title="Click New Space" icon="plus">
+    From the dashboard, select **New Documentation Space**.
+  </Step>
+  <Step title="Configure Space" icon="settings">
+    Enter a name like `My Project Docs`, select visibility (public or private), and choose a starting template such as "API Reference".
+  </Step>
+  <Step title="Publish Space" icon="globe">
+    Click **Create Space**. Your documentation is now live at a URL like `https://docs.techjockey.com/my-project-docs`.
+  </Step>
+</Steps>
+
+## Upload Initial Project Files
+
+Add your existing Markdown files or project docs using one of these methods.
+
+<Tabs>
+  <Tab title="Drag & Drop" icon="upload">
+    In your space editor, drag files directly into the file tree. Supported formats include `.mdx`, `.md`, images, and code files.
+  </Tab>
+  <Tab title="CLI Upload" icon="terminal">
+    
+````bash
+techjockey upload /path/to/project --space=my-project-docs --token=YOUR_API_TOKEN
+````
+
+    Install CLI first: `npm install -g @techjockey/cli`
+  </Tab>
+  <Tab title="API" icon="code">
+    
+<CodeGroup tabs="cURL,JavaScript">
+```bash
+curl -X POST https://api.techjockey.com/v1/spaces/my-project-docs/files \
+  -H "Authorization: Bearer YOUR_API_TOKEN" \
+  -F "file=@/path/to/docs/intro.mdx"
+```
+```javascript
+const formData = new FormData();
+formData.append('file', fileInput.files[0]);
+
+fetch('https://api.techjockey.com/v1/spaces/my-project-docs/files', {
+  method: 'POST',
+  headers: { 'Authorization': 'Bearer YOUR_API_TOKEN' },
+  body: formData
+});
+```
+</CodeGroup>
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Generate your `YOUR_API_TOKEN` from **Settings > API Keys** in the dashboard.
+</Callout>
+
+## Dashboard Navigation Overview
+
+Familiarize yourself with key areas.
+
+<Columns cols={3}>
+  <Card title="Spaces" icon="book-open" href="#">
+    Manage all your documentation spaces and view analytics.
+  </Card>
+  <Card title="Collaborators" icon="users" href="#">
+    Invite and manage team access levels.
+  </Card>
+  <Card title="Integrations" icon="plug" href="#">
+    Connect GitHub, Slack, or webhooks for automation.
+  </Card>
+</Columns>
+
+## Invite Team Members
+
+Collaborate by adding users.
+
+<Steps>
+  <Step title="Open Collaborators" icon="users">
+    In your space, go to **Settings > Collaborators**.
+  </Step>
+  <Step title="Add Email" icon="mail">
+    Enter team member emails and assign roles: Viewer, Editor, or Admin.
+  </Step>
+  <Step title="API Invite (Optional)" icon="code">
+    
+````javascript
+fetch('https://api.techjockey.com/v1/spaces/my-project-docs/invites', {
+  method: 'POST',
+  headers: {
+    'Authorization': 'Bearer YOUR_API_TOKEN',
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    email: 'team@company.com',
+    role: 'editor'
+  })
+});
+````
+  </Step>
+</Steps>
+
+## Next Steps
+
+<Card title="Authentication" icon="lock" href="/authentication">
+  Secure your API integrations.
+</Card>
+
+<Card title="Advanced Configuration" icon="settings" href="/configuration">
+  Customize themes and workflows.
+</Card>
+
+<Callout kind="success">
+  Congratulations! You've set up Techjockey. Explore your space and start documenting.
+</Callout>
